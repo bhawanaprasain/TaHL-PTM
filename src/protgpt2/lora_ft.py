@@ -47,6 +47,7 @@ from plm_helpers.gpt2_inference import *
 from utils.setup import set_seed, get_device
 from utils.data import *
 from utils.eval_utils import print_metrics_from_df
+from utils.split_train_val_set import stratified_group_split
 
 set_seed(seed)
 DEVICE = get_device()
@@ -73,9 +74,10 @@ data = pd.read_csv(train_df_path)
 data["Label"] = data["Label"].astype(int)
 
 
-train_df, val_df = train_test_split(
-    data, test_size=validation_size, stratify=data["Label"], random_state=seed
-)
+# train_df, val_df = train_test_split(
+#     data, test_size=validation_size, stratify=data["Label"], random_state=seed
+# )
+train_df, val_df = stratified_group_split(data)
 
 print("\nTrain size:", len(train_df))
 print("Validation size:", len(val_df))

@@ -41,6 +41,7 @@ from plm_helpers.token_utils import *
 from utils.setup import set_seed, get_device
 from utils.data import *
 from utils.eval_utils import print_metrics_from_df
+from utils.split_train_val_set import stratified_group_split
 
 set_seed(seed)
 DEVICE = get_device()
@@ -53,9 +54,10 @@ data["Label"] = data["Label"].astype(int)
 print("Label distribution (full):")
 print(data["Label"].value_counts())
 
-train_df, val_df = train_test_split(
-    data, test_size=validation_size, stratify=data["Label"], random_state=42
-)
+# train_df, val_df = train_test_split(
+#     data, test_size=validation_size, stratify=data["Label"], random_state=42
+# )
+train_df, val_df = stratified_group_split(data)
 
 
 class_weights, n_pos, n_neg = compute_class_weights(train_df)

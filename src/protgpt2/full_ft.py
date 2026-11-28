@@ -46,6 +46,7 @@ from plm_helpers.token_utils import *
 from utils.setup import set_seed, get_device
 from utils.eval_utils import print_metrics_from_df
 from utils.data import *
+from utils.split_train_val_set import stratified_group_split
 
 
 set_seed(seed)
@@ -59,11 +60,12 @@ data["Label"] = data["Label"].astype(int)
 print("Label distribution (full):")
 print(data["Label"].value_counts())
 
-train_df, val_df = train_test_split(
-    data, test_size=validation_size, stratify=data["Label"], random_state=42
-)
+# train_df, val_df = train_test_split(
+#     data, test_size=validation_size, stratify=data["Label"], random_state=42
+# )
+train_df, val_df = stratified_group_split(data)
 
-train_df = train_df[:129000]
+# train_df = train_df[:129000]
 print(train_df["Label"].value_counts(), "Reduced train df val counts")
 
 
