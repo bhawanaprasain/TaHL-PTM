@@ -118,6 +118,20 @@ data_collator = CausalLMLabelOnlyCollator(tokenizer, LABEL_ID)
 
 
 model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, trust_remote_code=True)
+DROPOUT = 0.15
+
+for module in model.modules():
+    if isinstance(module, nn.Dropout):
+        module.p = DROPOUT
+
+for attr in ["resid_pdrop", "embd_pdrop", "attn_pdrop"]:
+    if hasattr(model.config, attr):
+        setattr(model.config, attr, DROPOUT)
+
+for name, module in model.named_modules():
+    if isinstance(module, nn.Dropout):
+        print(f"{name}: {module.p}")
+
 # embedding_path, embedding_module = find_token_embedding_module(model)
 
 # if embedding_module is None:
